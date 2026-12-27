@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MiniCloud | Infrastructure Lab</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark">M</span><div><b>MiniCloud</b><small>INFRASTRUCTURE LAB</small></div></div>
+    <nav><a class="active" href="#overview">◫ &nbsp; Overview</a><a href="#compute">▦ &nbsp; Compute</a><a href="#network">⌁ &nbsp; Network tools</a><a href="#processes">≋ &nbsp; Processes</a></nav>
+    <div class="sidebar-foot"><span class="dot"></span> Local lab environment</div>
+  </aside>
+  <main>
+    <header><div><p class="eyebrow">INFRASTRUCTURE / CONTROL PLANE</p><h1>Overview</h1><p class="sub">Monitor your host, track lab workloads and test network connectivity.</p></div><div class="header-right"><span class="live"><i></i> SYSTEM ONLINE</span><button class="secondary" onclick="refreshAll()">↻ Refresh</button></div></header>
+    <section class="metrics-grid" id="overview">
+      <article class="metric"><div class="metric-top"><span>CPU UTILIZATION</span><b>⌁</b></div><div class="metric-value" id="cpu">--%</div><div class="meter"><span id="cpu-bar"></span></div><small id="host-name">Loading host…</small></article>
+      <article class="metric"><div class="metric-top"><span>MEMORY UTILIZATION</span><b>▤</b></div><div class="metric-value" id="memory">--%</div><div class="meter"><span id="memory-bar"></span></div><small id="memory-detail">-- / -- GB used</small></article>
+      <article class="metric"><div class="metric-top"><span>DISK UTILIZATION</span><b>▣</b></div><div class="metric-value" id="disk">--%</div><div class="meter"><span id="disk-bar"></span></div><small id="disk-detail">-- / -- GB used</small></article>
+      <article class="metric"><div class="metric-top"><span>HOST UPTIME</span><b>◷</b></div><div class="metric-value compact" id="uptime">--</div><small id="platform">Detecting platform…</small></article>
+    </section>
+    <section class="two-col">
+      <article class="panel" id="compute"><div class="panel-head"><div><p class="eyebrow">COMPUTE</p><h2>Virtual machine inventory</h2></div><button class="primary" onclick="openModal()">＋ Add workload</button></div><p class="panel-desc">Keep a record of the virtual machines you create in VirtualBox or another hypervisor.</p><div class="table-wrap"><table><thead><tr><th>NAME</th><th>IP ADDRESS</th><th>OPERATING SYSTEM</th><th>STATUS</th><th></th></tr></thead><tbody id="vm-rows"><tr><td colspan="5" class="empty">Loading inventory…</td></tr></tbody></table></div></article>
+      <article class="panel"><div class="panel-head"><div><p class="eyebrow">CONNECTED NODES</p><h2>Linux agents</h2></div><span class="count" id="agent-count">0</span></div><p class="panel-desc">Linux machines reporting telemetry to this dashboard.</p><div id="agents" class="agent-list"><div class="empty">No agents connected yet. Configure the optional Linux agent to report metrics.</div></div><div class="hint">Agent authentication is enabled. See <code>agent/README.md</code>.</div></article>
+    </section>
+    <section class="two-col lower">
+      <article class="panel" id="network"><div class="panel-head"><div><p class="eyebrow">CONNECTIVITY</p><h2>Network reachability test</h2></div><span class="icon-chip">⌁</span></div><p class="panel-desc">Test whether a host and TCP port are reachable from the machine running MiniCloud.</p><div class="network-form"><label>HOST<input id="target-host" value="1.1.1.1" placeholder="example.com"></label><label>PORT<input id="target-port" type="number" min="1" max="65535" value="53"></label><button class="primary" onclick="runNetworkCheck()">Run test</button></div><div id="network-result" class="result muted">Ready to test connectivity.</div></article>
+      <article class="panel" id="processes"><div class="panel-head"><div><p class="eyebrow">HOST DIAGNOSTICS</p><h2>Top memory processes</h2></div><button class="secondary small" onclick="loadProcesses()">Refresh</button></div><div id="process-list" class="process-list"><div class="empty">Loading processes…</div></div><div class="hint">Process visibility depends on your operating-system permissions.</div></article>
+    </section>
+    <footer>MiniCloud v1.0 · Educational infrastructure lab · <span id="last-updated">Waiting for telemetry</span></footer>
+  </main>
+  <div class="modal-backdrop" id="modal"><form class="modal" onsubmit="saveVM(event)"><div class="panel-head"><div><p class="eyebrow">COMPUTE INVENTORY</p><h2>Add workload</h2></div><button type="button" class="close" onclick="closeModal()">×</button></div><label>WORKLOAD NAME<input id="vm-name" required minlength="2" maxlength="40" placeholder="ubuntu-web-01"></label><label>IP ADDRESS<input id="vm-ip" required placeholder="192.168.56.101"></label><label>OPERATING SYSTEM<input id="vm-os" value="Ubuntu Server"></label><label>PURPOSE<input id="vm-purpose" value="Web server lab"></label><label>STATUS<select id="vm-status"><option value="planned">Planned</option><option value="running">Running</option><option value="stopped">Stopped</option></select></label><div class="modal-actions"><button type="button" class="secondary" onclick="closeModal()">Cancel</button><button class="primary">Save workload</button></div></form></div>
+  <script src="/static/app.js"></script>
+</body></html>
